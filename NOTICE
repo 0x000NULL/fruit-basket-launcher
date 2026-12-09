@@ -1,2 +1,23 @@
-The bundled fonts (Archivo, Source Serif 4, IBM Plex Mono) are licensed under the
-SIL Open Font License 1.1; their licence texts are in basket-ui/assets/fonts/.
+Fruit Basket launcher
+Copyright (c) 2026 Ethan Aldrich
+
+The source code in this repository is licensed under the MIT License (see LICENSE).
+
+Names and marks
+---------------
+The name "Fruit Basket" and the fruit names of the Fruit Basket emulators, their marks and
+sprites, the application icons, and the artwork in docs/mocks/brand/ and assets/ (and the copies
+of that artwork elsewhere in this repository) are not licensed under the MIT License. You may
+refer to the project by name. A build you distribute from modified source must use a different
+name and icon, and must not suggest that it is the official project.
+
+Fonts
+-----
+The launcher draws its interface with Archivo, Source Serif 4 and IBM Plex Mono, which come with
+the basket-ui crate (https://github.com/0x000NULL/fruit-basket). They are licensed under the SIL
+Open Font License 1.1; their licence texts are in that repository's basket-ui/assets/fonts/.
+
+Test data
+---------
+tests/data/feed.json and its signature are a snapshot of the project site's signed feed. No game,
+BIOS or emulator build is part of this repository.

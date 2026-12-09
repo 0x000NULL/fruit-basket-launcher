@@ -23,7 +23,8 @@ What it does:
 - a controller everywhere, and couch mode
 - updating itself from the site
 
-See [PROGRESS.md](PROGRESS.md) for what's left and [CHANGELOG.md](CHANGELOG.md) for each release.
+See [CHANGELOG.md](CHANGELOG.md) for each release and [CONTRIBUTING.md](CONTRIBUTING.md) for building,
+testing and the project's rules.
 
 ## Using it
 
@@ -118,10 +119,11 @@ both.
 
 ## Design and code
 
-- `docs/mocks/`: the 32 mock screens the UI follows, the interactive mock source, and the brand pack
+- `docs/mocks/`: the 32 mock screens the UI follows and the brand pack
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): modules, threads, the frame loop, and the release workflow
 - [fruit-basket docs](https://github.com/0x000NULL/fruit-basket/tree/main/docs): the shared crates the launcher and the emulators are built on
 
 ## License
 
-MIT
+MIT licensed (see [LICENSE](LICENSE)). The Fruit Basket name, marks and icons are not
+covered by the MIT License; see [NOTICE](NOTICE).

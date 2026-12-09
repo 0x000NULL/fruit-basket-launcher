@@ -15,7 +15,7 @@ pub struct ModalView<'a> {
     pub fruit: Option<&'a Fruit>,
     pub title: String,
     pub body: String,
-    /// A greyed first row: what runs now ("nightly f1a2c09", "installed now").
+    /// A greyed first row: what runs now ("nightly 5b309b4", "installed now").
     pub current: Option<(String, String)>,
     /// Radio rows: label and note.
     pub rows: Vec<(String, String)>,
