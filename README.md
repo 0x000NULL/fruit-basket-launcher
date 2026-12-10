@@ -1,15 +1,24 @@
 # Fruit Basket launcher
 
+The Fruit Basket launcher installs, updates and starts every emulator in Fruit Basket: 14 console emulators and one launcher for Windows, macOS and Linux; no BIOS files needed.
+
+<img src="docs/media/hero.png" alt="The Fruit Basket library design, as drawn by Strawberry" width="480">
+
+[![Download the Fruit Basket launcher](https://img.shields.io/badge/download-Fruit%20Basket%20launcher-c0392b)](https://projects.ethanaldrich.net/fruit-basket/launcher/)
+
+Or download one emulator alone: https://projects.ethanaldrich.net/fruit-basket/
+
 One window for the Fruit Basket emulators: the game library across every
 installed fruit, installing and updating the fruits themselves, a downloads
 queue, and settings. Paper and night themes, three window sizes, and a couch
 mode for controllers.
 
-Twelve fruits are released today: Pomegranate (PS2), Strawberry (GBA),
-Fig (PS1), Crabapple (NES), Mulberry (SNES), Olive (Game Boy and Game Boy
-Color), Pear (DS), Plum (Genesis and Mega Drive), Cherry (Master System and
-Game Gear), Kiwi (PC Engine and TurboGrafx-16), Durian (Neo Geo) and Coconut
-(Atari 2600). The rest show in the Basket as still growing.
+Fourteen fruits are released today: Pomegranate (PS2), Strawberry (GBA),
+Fig (PS1), Starfruit (N64), Crabapple (NES), Mulberry (SNES), Olive (Game Boy
+and Game Boy Color), Pear (DS), Plum (Genesis and Mega Drive), Kumquat (PSP),
+Cherry (Master System and Game Gear), Kiwi (PC Engine and TurboGrafx-16),
+Durian (Neo Geo) and Coconut (Atari 2600). The rest show in the Basket as
+still growing.
 
 It is built on the same crates as the emulators
 ([fruit-basket](https://github.com/0x000NULL/fruit-basket): `basket-ui`,
