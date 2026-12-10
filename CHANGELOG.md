@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.6.1 — 2026-12-10
+
+- **Security fixes for reading zip files.** The zip library is now version 9. Older versions could be misled by a crafted archive: two copies of a file's header that disagree, a huge symlink, or an encrypted entry that ends early. The launcher opens zips when it installs a build and when it looks inside the games in your folders. Builds were already checked against the signed feed before they were unpacked. The TLS library the launcher uses for downloads is updated too.
 
 - **Installs and launcher updates ride out a virus scan.** On Windows, a virus scanner can still be reading a newly unpacked emulator for a moment. Moving its folder into place then failed with "Access is denied", about once in a thousand installs. The launcher now waits and tries again for up to about 2 seconds, but only for that error and the matching sharing error. Any other problem fails at once, as before.
 
