@@ -101,7 +101,7 @@ fn set_of_members(fruit: &Fruit, path: &Path) -> bool {
 fn zip_names(path: &Path) -> Vec<String> {
     let Ok(f) = fs::File::open(path) else { return Vec::new() };
     match zip::ZipArchive::new(io::BufReader::new(f)) {
-        Ok(z) => z.file_names().map(str::to_string).collect(),
+        Ok(z) => z.file_names().flatten().map(String::from).collect(),
         Err(_) => Vec::new(),
     }
 }
@@ -215,7 +215,7 @@ fn gb_system(path: &Path) -> Option<&'static str> {
         fs::File::open(path).ok()?.read_exact(&mut head).ok()?;
     } else if name.to_ascii_lowercase().ends_with(".zip") {
         let mut z = zip::ZipArchive::new(io::BufReader::new(fs::File::open(path).ok()?)).ok()?;
-        let inner = z.file_names().find(|n| is_gb(n))?.to_string();
+        let inner = z.file_names().flatten().find(|n| is_gb(n))?.to_string();
         z.by_name(&inner).ok()?.read_exact(&mut head).ok()?;
     } else {
         return None;

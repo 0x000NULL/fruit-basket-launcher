@@ -262,7 +262,7 @@ fn cue(path: &Path) -> Option<Kind> {
 fn zip(path: &Path) -> Option<Kind> {
     let mut z = zip::ZipArchive::new(io::BufReader::new(File::open(path).ok()?)).ok()?;
     let i = (0..z.len()).find(|&i| {
-        z.name_for_index(i).is_some_and(|n| {
+        z.name_for_index(i).and_then(Result::ok).is_some_and(|n| {
             let n = n.to_ascii_lowercase();
             DISC_EXT.iter().any(|e| n.ends_with(e))
         })
