@@ -13,11 +13,11 @@ installed fruit, installing and updating the fruits themselves, a downloads
 queue, and settings. Paper and night themes, three window sizes, and a couch
 mode for controllers.
 
-Fourteen fruits are released today: Pomegranate (PS2), Strawberry (GBA),
+Fifteen fruits are released today: Pomegranate (PS2), Strawberry (GBA),
 Fig (PS1), Starfruit (N64), Crabapple (NES), Mulberry (SNES), Olive (Game Boy
-and Game Boy Color), Pear (DS), Plum (Genesis and Mega Drive), Kumquat (PSP),
-Cherry (Master System and Game Gear), Kiwi (PC Engine and TurboGrafx-16),
-Durian (Neo Geo) and Coconut (Atari 2600). The rest show in the Basket as
+and Game Boy Color), Pear (DS), Plum (Genesis and Mega Drive), Peach (Saturn,
+an early preview), Kumquat (PSP), Cherry (Master System and Game Gear), Kiwi
+(PC Engine and TurboGrafx-16), Durian (Neo Geo) and Coconut (Atari 2600). The rest show in the Basket as
 still growing.
 
 It is built on the same crates as the emulators

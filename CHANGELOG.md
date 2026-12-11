@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.0 — 2026-12-11
+
+- **Peach, the Saturn fruit (No. 13).** Its icon, paper and night, shows wherever the other fruits' do.
+- **Saturn discs in an extra folder open in Peach.** Peach shares `.cue`, `.chd`, `.iso` and `.m3u` with the PlayStation fruits. The launcher now recognises a Saturn disc by its system area (`SEGA SEGASATURN ` at the start of the first sector, from 2048- or 2352-byte sectors), directly or through a `.cue` or `.zip`.
+- **An `.m3u` playlist goes by the first disc it lists.** A multi-disc PS1 or Saturn game listed in an `.m3u` now opens in the right fruit. Before, it always went to the lowest-numbered fruit that lists `.m3u`. A playlist that names another playlist is not followed.
+- A `.chd` is still not probed; with more than one disc fruit installed, keep CHDs in each fruit's own `games/` folder.
+
 ## v1.6.1 — 2026-12-10
 
 - **Security fixes for reading zip files.** The zip library is now version 9. Older versions could be misled by a crafted archive: two copies of a file's header that disagree, a huge symlink, or an encrypted entry that ends early. The launcher opens zips when it installs a build and when it looks inside the games in your folders. Builds were already checked against the signed feed before they were unpacked. The TLS library the launcher uses for downloads is updated too.

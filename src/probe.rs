@@ -1,17 +1,18 @@
 //! Disc probe: which console a disc image is for, read from a few KB of
 //! it. Used only when more than one installed fruit claims a file in an
-//! extra folder (`.iso` is Pomegranate's, Fig's, Kumquat's and Mango's);
+//! extra folder (`.iso` is Pomegranate's, Fig's, Kumquat's, Mango's and Peach's);
 //! a file in a fruit's own `games/` folder never gets here.
 //!
 //! - GameCube: the magic C2339F3D at 1Ch (`.iso`, `.gcm`), or in the first
 //!   data block of a CISO.
+//! - Saturn: sector 0 starts `SEGA SEGASATURN ` (cooked or raw sectors).
 //! - PSP: the ISO9660 volume's system identifier, `PSP GAME`.
 //! - PS2 / PS1: SYSTEM.CNF in the root directory says `BOOT2` or `BOOT`.
 //!   Cooked (2048) and raw (2352, mode 1 or 2) sectors are both read.
-//! - `.cue`: the first `FILE` it names. `.zip`: its first disc-like entry,
+//! - `.cue`: the first `FILE` it names. `.m3u`: the first disc it lists. `.zip`: its first disc-like entry,
 //!   read in place when stored, inflated only as far as needed otherwise.
-//! - `.chd`: nothing cheap tells PS1 from PS2 without decompressing a
-//!   hunk, so it stays unknown.
+//! - `.chd`: nothing cheap tells one console from another without
+//!   decompressing a hunk, so it stays unknown.
 //!
 //! Probes run on a thread and the scan waits at most `WAIT` for them, so a
 //! slow network share can't hang the window: what hasn't answered falls
@@ -35,6 +36,7 @@ pub enum Kind {
     Ps2,
     Ps1,
     Psp,
+    Saturn,
 }
 
 impl Kind {
@@ -45,6 +47,7 @@ impl Kind {
             Kind::Ps2 => "PS2",
             Kind::Ps1 => "PS1",
             Kind::Psp => "PSP",
+            Kind::Saturn => "Saturn",
         }
     }
 }
@@ -125,6 +128,8 @@ pub fn probe(path: &Path) -> Option<Kind> {
         zip(path)
     } else if name.ends_with(".cue") {
         cue(path)
+    } else if name.ends_with(".m3u") {
+        m3u(path)
     } else if name.ends_with(".chd") {
         None
     } else {
@@ -172,7 +177,16 @@ impl<R: Read> At for Stream<R> {
 }
 
 fn image(src: &mut impl At) -> Option<Kind> {
-    gamecube(src).or_else(|| iso(src))
+    gamecube(src).or_else(|| saturn(src)).or_else(|| iso(src))
+}
+
+/// A Saturn disc: its system area starts `SEGA SEGASATURN ` in sector 0,
+/// cooked, or raw after a mode 1 or mode 2 header.
+fn saturn(src: &mut impl At) -> Option<Kind> {
+    [0u64, 16, 24].into_iter().any(|head| {
+        let mut id = [0u8; 16];
+        src.at(head, &mut id) && &id == b"SEGA SEGASATURN "
+    }).then_some(Kind::Saturn)
 }
 
 fn gamecube(src: &mut impl At) -> Option<Kind> {
@@ -258,6 +272,15 @@ fn cue(path: &Path) -> Option<Kind> {
     image(&mut Seekable { f: File::open(bin).ok()?, base: 0 })
 }
 
+/// A playlist: probe the first disc it lists (never another playlist).
+fn m3u(path: &Path) -> Option<Kind> {
+    let mut text = String::new();
+    File::open(path).ok()?.take(64 << 10).read_to_string(&mut text).ok()?;
+    let name = text.lines().map(str::trim).find(|l| !l.is_empty() && !l.starts_with('#'))?;
+    let disc = path.parent()?.join(name);
+    if name.to_ascii_lowercase().ends_with(".m3u") { None } else { probe(&disc) }
+}
+
 /// A zip: probe its first disc-like entry.
 fn zip(path: &Path) -> Option<Kind> {
     let mut z = zip::ZipArchive::new(io::BufReader::new(File::open(path).ok()?)).ok()?;
@@ -327,6 +350,14 @@ pub(crate) mod tests {
         }).collect()
     }
 
+    /// A Saturn disc's first sectors: the system area's id in sector 0,
+    /// after a `head`-byte raw header (0 for cooked).
+    pub(crate) fn saturn_image(head: usize) -> Vec<u8> {
+        let mut img = vec![0u8; 4 * 2352];
+        img[head..head + 16].copy_from_slice(b"SEGA SEGASATURN ");
+        img
+    }
+
     pub(crate) fn gc_image() -> Vec<u8> {
         let mut img = vec![0u8; 0x440];
         img[..6].copy_from_slice(b"GALE01");
@@ -373,6 +404,9 @@ pub(crate) mod tests {
         assert_eq!(put("ff7raw.iso", &raw_image(24, "PLAYSTATION", Some(PS1_CNF))), Some(Kind::Ps1));
         assert_eq!(put("mode1.iso", &raw_image(16, "PLAYSTATION", Some(PS2_CNF))), Some(Kind::Ps2));
         assert_eq!(put("lumines.iso", &iso_image("PSP GAME", None)), Some(Kind::Psp));
+        assert_eq!(put("nights.iso", &saturn_image(0)), Some(Kind::Saturn));
+        assert_eq!(put("nights.bin", &saturn_image(16)), Some(Kind::Saturn));
+        assert_eq!(put("not-saturn.iso", b"SEGA SEGASATURX \0\0\0\0"), None);
         // An ISO9660 disc without SYSTEM.CNF, a short file, an empty one.
         assert_eq!(put("data.iso", &iso_image("WIN32", None)), None);
         assert_eq!(put("cnf-no-boot.iso", &iso_image("PLAYSTATION", Some("VMODE = PAL\r\n"))), None);
@@ -393,6 +427,26 @@ pub(crate) mod tests {
         assert_eq!(probe(&t.path().join("dq8.cue")), Some(Kind::Ps2));
         fs::write(t.path().join("lost.cue"), "FILE \"gone.bin\" BINARY\n").unwrap();
         assert_eq!(probe(&t.path().join("lost.cue")), None);
+        fs::write(t.path().join("pds (Track 1).bin"), saturn_image(16)).unwrap();
+        fs::write(t.path().join("pds.cue"), "FILE \"pds (Track 1).bin\" BINARY\n  TRACK 01 MODE1/2352\n").unwrap();
+        assert_eq!(probe(&t.path().join("pds.cue")), Some(Kind::Saturn));
+    }
+
+    #[test]
+    fn probes_playlists_by_their_first_disc() {
+        let t = tempfile::tempdir().unwrap();
+        let p = |n: &str| t.path().join(n);
+        fs::write(p("pds1.bin"), saturn_image(16)).unwrap();
+        fs::write(p("pds1.cue"), "FILE pds1.bin BINARY\n").unwrap();
+        fs::write(p("pds.m3u"), "# Panzer Dragoon Saga\r\n\r\npds1.cue\r\npds2.cue\r\n").unwrap();
+        assert_eq!(probe(&p("pds.m3u")), Some(Kind::Saturn));
+        fs::write(p("ff7.iso"), iso_image("PLAYSTATION", Some(PS1_CNF))).unwrap();
+        fs::write(p("ff7.m3u"), "ff7.iso\n").unwrap();
+        assert_eq!(probe(&p("ff7.m3u")), Some(Kind::Ps1));
+        fs::write(p("loop.m3u"), "loop.m3u\n").unwrap();
+        assert_eq!(probe(&p("loop.m3u")), None, "a playlist naming a playlist");
+        fs::write(p("empty.m3u"), "# nothing\n").unwrap();
+        assert_eq!(probe(&p("empty.m3u")), None);
     }
 
     #[test]
