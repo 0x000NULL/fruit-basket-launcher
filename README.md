@@ -1,6 +1,6 @@
 # Fruit Basket launcher
 
-The Fruit Basket launcher installs, updates and starts every emulator in Fruit Basket: 14 console emulators and one launcher for Windows, macOS and Linux; no BIOS files needed.
+The Fruit Basket launcher installs, updates and starts every emulator in Fruit Basket: 15 console emulators and one launcher for Windows, macOS and Linux; no BIOS files needed.
 
 <img src="docs/media/hero.png" alt="The Fruit Basket library design, as drawn by Strawberry" width="480">
 
