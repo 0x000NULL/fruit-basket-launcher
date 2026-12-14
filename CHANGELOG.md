@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Orange, the Dreamcast fruit (No. 12), has its icon**, paper and night, for when it ships. Until the feed lists Orange, nothing changes.
 - **Dreamcast discs are told apart from the others** in an extra folder, ready for Orange (Dreamcast). A Dreamcast disc is recognised by `SEGA SEGAKATANA ` at the start of track 3, its high-density data track, through a `.gdi`, a `.cue` or a `.chd`. It goes to the fruit whose `system` is `Dreamcast`. As before, a disc the launcher cannot tell goes to the lowest-numbered fruit.
 - **`.chd` discs are probed too.** Fig, Kumquat, Pomegranate, Peach and Orange all read CHDs. The launcher now opens one, reads the few hunks that hold the markers above, and decompresses only those. A GD-ROM CHD is a Dreamcast from its track list alone.
   - Opening a CHD means reading its whole hunk map. This is about 50–100 KB for a CD, and up to a few MB for a dual-layer DVD. A CHD whose map is over 16 MB, or whose header is corrupt, stays unknown and goes by the old rule.
