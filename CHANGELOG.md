@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.8.0 — 2026-12-14
 
 - **Orange, the Dreamcast fruit (No. 12), has its icon**, paper and night, for when it ships. Until the feed lists Orange, nothing changes.
 - **Dreamcast discs are told apart from the others** in an extra folder, ready for Orange (Dreamcast). A Dreamcast disc is recognised by `SEGA SEGAKATANA ` at the start of track 3, its high-density data track, through a `.gdi`, a `.cue` or a `.chd`. It goes to the fruit whose `system` is `Dreamcast`. As before, a disc the launcher cannot tell goes to the lowest-numbered fruit.
