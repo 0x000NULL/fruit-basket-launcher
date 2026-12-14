@@ -448,9 +448,11 @@ mod tests {
         // Held for good: the same error, after a bounded wait.
         let (from, to) = (t.path().join("v2.tmp"), t.path().join("v2"));
         let _file = held(&from);
+        // The waits add up to about 2.1 s. Each sleep can overrun on a busy CI
+        // runner (one took over 4 s), so the bound only shows the retrying ends.
         let start = Instant::now();
         assert_eq!(rename_fresh(&from, &to).unwrap_err().raw_os_error(), Some(5));
-        assert!(start.elapsed() < Duration::from_secs(4));
+        assert!(start.elapsed() < Duration::from_secs(15));
 
         // Any other error comes back as it is.
         assert_eq!(rename_fresh(&t.path().join("missing"), &to).unwrap_err().kind(), io::ErrorKind::NotFound);
