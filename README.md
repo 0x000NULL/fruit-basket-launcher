@@ -8,10 +8,9 @@ The Fruit Basket launcher installs, updates and starts every emulator in Fruit B
 
 Or download one emulator alone: https://projects.ethanaldrich.net/fruit-basket/
 
-One window for the Fruit Basket emulators: the game library across every
-installed fruit, installing and updating the fruits themselves, a downloads
-queue, and settings. Paper and night themes, three window sizes, and a couch
-mode for controllers.
+It's one window for the Fruit Basket emulators. It has the game library across every installed fruit, it installs
+and updates the fruits, and it has a downloads queue and settings. There are paper and night themes, three window
+sizes, and a couch mode for controllers.
 
 Fifteen fruits are released today: Pomegranate (PS2), Strawberry (GBA),
 Fig (PS1), Starfruit (N64), Crabapple (NES), Mulberry (SNES), Olive (Game Boy
@@ -20,10 +19,10 @@ an early preview), Kumquat (PSP), Cherry (Master System and Game Gear), Kiwi
 (PC Engine and TurboGrafx-16), Durian (Neo Geo) and Coconut (Atari 2600). The rest show in the Basket as
 still growing.
 
-It is built on the same crates as the emulators
-([fruit-basket](https://github.com/0x000NULL/fruit-basket): `basket-ui`,
-`basket-app`, `basket-build`), so it looks and handles input exactly like them.
-No async runtime, no web view: a `minifb` window drawn with tiny-skia.
+It's built on the same crates as the emulators
+([fruit-basket](https://github.com/0x000NULL/fruit-basket): `basket-ui`, `basket-app`, `basket-build`), so it looks
+like them and handles input the same way. There's no async runtime and no web view. It's a `minifb` window drawn
+with tiny-skia.
 
 What it does:
 - the Library: scan, play, play time, compat, dump check, saves
@@ -37,39 +36,55 @@ testing and the project's rules.
 
 ## Using it
 
-- **Basket.**
-  - Every fruit from the site, in three sections: in the basket, ready to install, and still growing.
-  - Pick one to install it, update it, or open it. Each fruit has its own Stable/Nightly choice.
-  - **Roll back…** goes to a build kept on disk or an older one from the site. **Uninstall** keeps games and saves unless asked.
-  - **Tell me when it's ripe** on a growing fruit shows a banner once it is released.
-  - **Update all** in the header queues every fruit with a newer build.
-- **Downloads.**
-  - The running job's Download, Verify and Install steps, then the queue, then the history.
-  - A failure says what happened on disk (usually: nothing changed), with Try again.
-- **Library.**
-  - Everything the installed fruits can play, from each fruit's `games/` folder and any folders added with **Add folder…**.
-  - Zipped games too, for fruits that open zips themselves (every released fruit but Pomegranate and Fig today): a zip goes to the fruit whose game is inside it.
-  - Neo Geo sets (`mslug.zip`) go to Durian by the chips inside them. Loose chips and the Neo Geo BIOS are never listed.
-  - Game Boy games say GB or GBC, from the cartridge header, and FIND matches it.
-  - **Play** or **Continue** starts the game in its fruit. The launcher keeps last played and play time.
-  - Compat squares come from each fruit's compatibility list on the site. Where the site has a No-Intro or Redump list, each game is checked against it.
-  - **Remove** hides a game and never deletes the file.
-  - **Saves · N** lists the game's save states: **Load** starts the game from one, **Delete** removes it.
-- **Couch mode.**
-  - A full-screen view for a TV and a controller: **Start** or the header's controller button opens it, and **B** or **☰** goes back.
-  - **LB/RB** switch system, **←/→** pick a game, **A** continues, **X** opens its saves, and **Y** shows details.
-  - It opens by itself when a controller connects (Settings → Controller).
-  - Fruits whose emulators support it start full screen, and go back to the launcher when you quit.
-- **Keys and buttons.**
-  - **Z** / **A**: the big button, or the control with the ring
-  - **arrows** / **D-pad**: move the selection, or the ring
-  - **C** / **Y**: into the aside; **X** / **B**: back
-  - **Tab**, **Shift+Tab**: walk the controls
-  - **/**: FIND
-  - **PgUp/PgDn** / **LB/RB**: change tabs
-  - **Enter** / **Start**: couch mode
-  - **Esc**: quit (in couch mode: back to the desktop)
-  - **Map buttons…** in Settings changes the controller's buttons.
+### Basket
+
+- Every fruit from the site is here, in three sections: in the basket, ready to install, and still growing.
+- Pick one to install it, update it, or open it. Each fruit has its own Stable/Nightly choice.
+- "Roll back…" goes to a build that's kept on disk or to an older one from the site. "Uninstall" keeps games and
+  saves unless you ask it not to.
+- "Tell me when it's ripe" on a growing fruit shows a banner once it's released.
+- "Update all" in the header queues every fruit that has a newer build.
+
+### Downloads
+
+- It shows the running job's Download, Verify and Install steps, then the queue, then the history.
+- A failure says what happened on disk (usually nothing changed) and has Try again.
+
+### Library
+
+- Everything the installed fruits can play, from each fruit's `games/` folder and any folders you added with
+  "Add folder…".
+- Zipped games too, for fruits that open zips themselves (today that's every released fruit except Pomegranate and
+  Fig). A zip goes to the fruit whose game is inside it.
+- Neo Geo sets (`mslug.zip`) go to Durian by the chips inside them. Loose chips and the Neo Geo BIOS are never
+  listed.
+- Game Boy games say GB or GBC, from the cartridge header, and FIND matches it.
+- "Play" or "Continue" starts the game in its fruit. The launcher keeps track of when you last played and for how
+  long.
+- The compat squares come from each fruit's compatibility list on the site. Where the site has a No-Intro or Redump
+  list, each game is checked against it.
+- "Remove" hides a game. It never deletes the file.
+- "Saves · N" lists the game's save states. "Load" starts the game from one and "Delete" removes it.
+
+### Couch mode
+
+- It's a full-screen view for a TV and a controller. Start or the header's controller button opens it, and B or ☰
+  goes back.
+- LB/RB switch system, ←/→ pick a game, A continues, X opens its saves, and Y shows details.
+- It opens by itself when a controller connects (Settings → Controller).
+- Fruits whose emulators support it start full screen, and go back to the launcher when you quit.
+
+### Keys and buttons
+
+- Z / A: the big button, or the control with the ring
+- arrows / D-pad: move the selection, or the ring
+- C / Y: into the aside. X / B: back
+- Tab, Shift+Tab: walk the controls
+- /: FIND
+- PgUp/PgDn / LB/RB: change tabs
+- Enter / Start: couch mode
+- Esc: quit (in couch mode it goes back to the desktop)
+- "Map buttons…" in Settings changes the controller's buttons.
 
 ## Building
 
@@ -86,22 +101,25 @@ v1.0.0+ install as a self-update, so a tag goes there only after approval.
 
 The launcher checks the site's feed when it opens. If there is a newer
 launcher, it downloads it in the background and checks it against the
-signed feed. A banner then says it's ready: **Restart now**, or it goes in
-the next time the launcher opens. If the launcher sits in a folder it
-can't write to, the banner offers **Download** instead. Launchers before
-v1.0.0 can't update themselves; get v1.0.0 by hand once.
+signed feed. A banner then says it's ready. You can pick "Restart now", or it goes in the next time the launcher
+opens. If the launcher is in a folder it can't write to, the banner offers "Download". Launchers before v1.0.0 can't
+update themselves, so get v1.0.0 by hand once.
 
 ## Where builds come from
 
 The launcher reads one feed,
 `https://projects.ethanaldrich.net/fruit-basket/feed.json`, with its
-`feed.json.minisig` beside it. The trust chain:
+`feed.json.minisig` next to it. This is how it decides what to trust:
 
-1. **Signed feed.** The feed is signed with minisign, and the public key is compiled in (`src/key.rs`, key ID `9A7C56F99E6460E9`). A feed that does not verify is refused, and the last good copy is kept.
-2. **No replays.** A feed older than the one already accepted is refused, so an old signed feed cannot be replayed.
-3. **Checked downloads.** The feed carries the SHA-256 and size of every build, and of each fruit's compatibility and dump lists. A download that does not match is deleted before anything on disk changes.
-4. **Atomic installs.** Each build is extracted beside the old one and renamed into place, then the fruit's `current` file is rewritten. A failure at any step leaves the running build alone.
-5. **The launcher too.** Its own updates come from the same signed feed and are checked the same way. A new launcher must also report the right `--version` before it is staged.
+1. The feed is signed with minisign, and the public key is compiled in (`src/key.rs`, key ID `9A7C56F99E6460E9`). A
+   feed that doesn't verify is refused, and the last good copy is kept.
+2. A feed older than the one already accepted is refused, so an old signed feed can't be replayed.
+3. The feed has the SHA-256 and size of every build, and of each fruit's compatibility and dump lists. A download
+   that doesn't match is deleted before anything on disk changes.
+4. Each build is extracted next to the old one and renamed into place, and then the fruit's `current` file is
+   rewritten. A failure at any step leaves the running build alone.
+5. The launcher's own updates come from the same signed feed and are checked the same way. A new launcher also has
+   to report the right `--version` before it's staged.
 
 Everything lives under `~/FruitBasket/` (movable in Settings):
 
