@@ -1,9 +1,10 @@
 # Contributing to the Fruit Basket launcher
 
-One window for the Fruit Basket emulators: the game library, installing and updating the fruits,
-a downloads queue, settings, couch mode for a controller, and updating itself. All milestones
-(M0-M6) are done. It is Rust, built on the `fruit-basket` crates (`basket-ui`, `basket-app`,
-`basket-build`, repository `0x000NULL/fruit-basket`, pinned by git tag).
+The launcher is one window for the Fruit Basket emulators: the game library, installing and
+updating the fruits, a downloads queue, settings, couch mode for a controller, and updating
+itself. All milestones (M0-M6) are done. It's written in Rust and built on the `fruit-basket`
+crates (`basket-ui`, `basket-app`, `basket-build`, repository `0x000NULL/fruit-basket`, pinned by
+git tag).
 
 The docs:
 - `docs/ARCHITECTURE.md`: the code map and the trust chain
@@ -25,48 +26,49 @@ after rebuilding and signing its feed (a feed signed with a throwaway key works 
 
 ## Ground rules
 
-- **Minimal.** No async runtime, no web view, no new dependency without a reason. Blocking I/O
-  goes on a thread with an `mpsc` channel back to the UI.
-- **The feed is the root of trust.** Anything downloaded is checked against a SHA-256 in the
-  signed feed before it is used. Never add a path that skips that.
-- **A failure never breaks the running build.** Extract to `.tmp`, rename, then rewrite `current`
+- Keep it minimal: no async runtime, no web view and no new dependency without a reason. Blocking
+  I/O goes on a thread with an `mpsc` channel back to the UI.
+- The feed is the root of trust. Anything downloaded is checked against a SHA-256 in the signed
+  feed before it is used. Never add a path that skips that.
+- A failure never breaks the running build. Extract to `.tmp`, rename, then rewrite `current`
   atomically (`basket::write_atomic`).
-- **Immediate-mode UI.** Drawing code reads view structs and emits `Cmd`s; only `App::apply`
-  changes state. New screens get a state in a `shots` test, compared by eye with the mock.
-- **Dialogs** go through `App::modal` and `ui/modal.rs`. While one is open, the page draws with
-  an empty input and `modal_keys` takes the keys.
-- **Every control that can be pressed goes through `Ui::hot`**, never bare `ui.clicked`, so the
+- The UI is immediate-mode. Drawing code reads view structs and emits `Cmd`s, and only
+  `App::apply` changes state. New screens get a state in a `shots` test, compared by eye with the
+  mock.
+- Dialogs go through `App::modal` and `ui/modal.rs`. While one is open, the page draws with an
+  empty input and `modal_keys` takes the keys.
+- Every control that can be pressed goes through `Ui::hot`, never bare `ui.clicked`, so the
   controller can reach it. The grid items (covers, cards, tiles) are the exception, because the
   D-pad moves the selection there.
-- **Couch mode never takes input while a game runs**, because the emulator reads the same pad.
-- **Emulator arguments come only from feed templates** (`launch`, `load_slot`, `open`), filled by
+- Couch mode never takes input while a game runs, because the emulator reads the same pad.
+- Emulator arguments come only from feed templates (`launch`, `load_slot`, `open`), filled by
   `launch::args`, which refuses an unfilled placeholder.
   - A fruit that uses `{data}` keeps its saves in `<fruit>/data/`.
   - `carry` files move there once (`Basket::migrate_data`), never overwriting.
-- **Tests never touch real files.**
+- Tests never touch real files.
   - Each test uses its own temp basket.
   - `Settings::path()` is `None` under `cfg(test)`, so `save()` is a no-op. Keep it that way: a
     test once overwrote the real settings.toml.
-- **The launcher replaces its own exe only through `update.rs`**: hashed against the signed feed,
+- The launcher replaces its own exe only through `update.rs`: hashed against the signed feed,
   `--version` checked, the old exe kept until the new one has started. Never in tests
   (`cfg(test)`); the exe there is the test binary.
-- **The private signing key never leaves `~/.minisign/`.** Only the public key is in `src/key.rs`.
-- **Names and marks.** The Fruit Basket name, marks and icons are not MIT-licensed (see `NOTICE`).
+- The private signing key never leaves `~/.minisign/`. Only the public key is in `src/key.rs`.
+- The Fruit Basket name, marks and icons are not MIT-licensed (see `NOTICE`).
 
 ## Git and releases
 
-- **Commits and tags are signed.**
-- **One tag per finished milestone** (M4 = v0.4.0 ... M6 = v1.0.0); fixes are patch releases.
+- Commits and tags are signed.
+- One tag per finished milestone (M4 = v0.4.0 ... M6 = v1.0.0); fixes are patch releases.
   - Bump `Cargo.toml`, and add a `## vX.Y.Z` section to CHANGELOG.md, in the release commit.
   - The release workflow takes its notes from that section.
-- **GitHub-hosted runners only.** The repository is public, so it never uses self-hosted runners.
-- **The site** that serves the feed is a separate, private repository, deployed separately.
-- **The emulators** (Strawberry, Crabapple, Pomegranate, ...) live in their own repositories;
-  changes to them go there.
-- **fruit-basket** (the shared crates): keep changes there additive, tag them, and pin the
-  launcher to the tag.
-- **A launcher release the site mirrors is an update for every v1.0.0+ install.** Tag freely, but
-  the site mirrors a release only after approval.
+- GitHub-hosted runners only. The repository is public, so it never uses self-hosted runners.
+- The site that serves the feed is a separate, private repository, deployed separately.
+- The emulators (Strawberry, Crabapple, Pomegranate, ...) live in their own repositories; changes
+  to them go there.
+- fruit-basket (the shared crates): keep changes there additive, tag them, and pin the launcher to
+  the tag.
+- A launcher release the site mirrors is an update for every v1.0.0+ install. Tag freely, but the
+  site mirrors a release only after approval.
 
 ## CI
 
