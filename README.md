@@ -160,6 +160,12 @@ one. Release builds ignore both.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): modules, threads, the frame loop, and the release workflow
 - [fruit-basket docs](https://github.com/0x000NULL/fruit-basket/tree/main/docs): the shared crates the launcher and the emulators are built on
 
+## How it's built
+
+Most of this code is written by an AI coding agent. I set the rules it works under and the
+documents it can use. I write some of the code myself and review the rest. I test the builds by
+hand and decide what ships.
+
 ## License
 
 MIT licensed (see [LICENSE](LICENSE)). The MIT License doesn't cover the Fruit Basket name, marks and
